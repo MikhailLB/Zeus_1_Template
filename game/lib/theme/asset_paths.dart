@@ -5,6 +5,19 @@ abstract final class ZAssets {
   // Brand
   static const gameName = '$_b/game_name.png';
   static const icon = '$_b/icon.png';
+  static const loadingScreenPortrait =
+      'assets/additional_assets_webp/Vertical_Loading_Screen.webp';
+  static const loadingScreenLandscape =
+      'assets/additional_assets_webp/Horizontal_Loading_Screen.webp';
+
+  // Gray-flow (shell) backdrops — orientation aware.
+  static const _aw = 'assets/additional_assets_webp';
+  static const shellBootPortrait = '$_aw/Vertical_Loading_Screen.webp';
+  static const shellBootLandscape = '$_aw/Horizontal_Loading_Screen.webp';
+  static const shellPushPortrait = '$_aw/Vertical_Notifications_Screen.webp';
+  static const shellPushLandscape = '$_aw/Horizontal_Notifications_Screen.webp';
+  static const shellOfflinePortrait = '$_aw/Vertical_NoWifi_Screen.webp';
+  static const shellOfflineLandscape = '$_aw/Horizontal_NoWifi_Screen.webp';
 
   // Background
   static const arenaZeus = '$_g/arena_zeus.png';

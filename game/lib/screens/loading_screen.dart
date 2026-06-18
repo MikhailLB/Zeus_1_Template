@@ -43,7 +43,12 @@ class _LoadingScreenState extends State<LoadingScreen>
   }
 
   Future<void> _warmAssets() async {
-    for (final path in ZAssets.allGameplay) {
+    final paths = [
+      ZAssets.loadingScreenPortrait,
+      ZAssets.loadingScreenLandscape,
+      ...ZAssets.allGameplay,
+    ];
+    for (final path in paths) {
       if (!mounted) return;
       try {
         await precacheImage(AssetImage(path), context);
@@ -51,9 +56,12 @@ class _LoadingScreenState extends State<LoadingScreen>
     }
   }
 
-  void _goNext() {
-    if (_navigated || !mounted) return;
-    _navigated = true;
+  Future<void> _lockPortraitAndGo() async {
+    await SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+    if (!mounted) return;
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
         pageBuilder: (_, a, __) => const HomeScreen(),
@@ -62,6 +70,12 @@ class _LoadingScreenState extends State<LoadingScreen>
             FadeTransition(opacity: a, child: child),
       ),
     );
+  }
+
+  void _goNext() {
+    if (_navigated || !mounted) return;
+    _navigated = true;
+    _lockPortraitAndGo();
   }
 
   @override
@@ -74,42 +88,32 @@ class _LoadingScreenState extends State<LoadingScreen>
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final isPortrait = size.height >= size.width;
-    final barW = (isPortrait ? size.width * 0.65 : size.width * 0.35)
-        .clamp(200.0, 400.0);
+    final bgAsset = isPortrait
+        ? ZAssets.loadingScreenPortrait
+        : ZAssets.loadingScreenLandscape;
+    final barW = isPortrait
+        ? (size.width * 0.65).clamp(200.0, 400.0)
+        : (size.width * 0.35).clamp(200.0, 500.0);
 
     return Scaffold(
       backgroundColor: ZPalette.deepNavy,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Background arena
           Positioned.fill(
             child: Image.asset(
-              ZAssets.arenaZeus,
+              bgAsset,
               fit: BoxFit.cover,
-              color: Colors.black.withAlpha(120),
-              colorBlendMode: BlendMode.darken,
+              alignment: Alignment.center,
             ),
           ),
-          // Logo
-          Center(
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: size.height * 0.08,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                const Spacer(flex: 3),
-                Image.asset(
-                  ZAssets.gameName,
-                  width: barW * 1.1,
-                  fit: BoxFit.contain,
-                ),
-                const SizedBox(height: 16),
-                Image.asset(
-                  ZAssets.zeusHero,
-                  width: isPortrait ? size.width * 0.4 : size.width * 0.2,
-                  fit: BoxFit.contain,
-                ),
-                const Spacer(flex: 2),
-                // Progress bar
                 SizedBox(
                   width: barW,
                   height: 8,
@@ -117,7 +121,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                     borderRadius: BorderRadius.circular(4),
                     child: Stack(
                       children: [
-                        Container(color: ZPalette.panelNavy),
+                        Container(color: ZPalette.panelNavy.withAlpha(180)),
                         FractionallySizedBox(
                           widthFactor: _bar.value,
                           child: Container(
@@ -137,13 +141,12 @@ class _LoadingScreenState extends State<LoadingScreen>
                 const Text(
                   'Loading…',
                   style: TextStyle(
-                    color: ZPalette.textSecondary,
-                    fontSize: 13,
+                    color: Colors.white,
+                    fontSize: 15,
                     letterSpacing: 1.2,
-                    fontWeight: FontWeight.w300,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                const Spacer(),
               ],
             ),
           ),

@@ -34,7 +34,6 @@ bool _solve(
       !placed.contains(cellKey) &&
       budget > 0;
 
-  final options = <BoltDir>[dir];
   final placeOptions = <(BoltDir, bool)>[(dir, false)];
   if (canPlace) {
     placeOptions.add((_reflectDir(dir, true), true)); // slash

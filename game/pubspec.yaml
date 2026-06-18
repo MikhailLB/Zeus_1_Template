@@ -1,16 +1,29 @@
 name: zeus_rising
 description: "Zeus Rising — Bolt Reflection puzzle game."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
-  sdk: ^3.4.0
+  sdk: ^3.8.0
 
 dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.3.3
+  webview_flutter: ^4.14.0
+  appsflyer_sdk: ^6.18.0
+  firebase_core: ^4.11.0
+  firebase_messaging: ^16.4.0
+  firebase_app_check: ^0.4.5
+  flutter_local_notifications: ^22.0.1
+  connectivity_plus: ^7.1.1
+  http: ^1.6.0
+  device_info_plus: 11.5.0
+  flutter_secure_storage: ^10.3.1
+  url_launcher: ^6.3.2
+  file_picker: 11.0.0
+  webview_flutter_android: ^4.13.0
 
 dev_dependencies:
   flutter_test:
@@ -27,9 +40,10 @@ flutter:
   assets:
     - assets/brand/
     - assets/gameplay/
+    - assets/additional_assets_webp/
 
 flutter_launcher_icons:
-  android: false
+  android: true
   ios: true
   image_path: "assets/brand/icon.png"
   remove_alpha_ios: true

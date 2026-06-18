@@ -6,6 +6,7 @@ import '../main.dart';
 import '../theme/asset_paths.dart';
 import '../theme/palette.dart';
 import 'level_select_screen.dart';
+import 'web_view_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -112,6 +113,35 @@ class HomeScreen extends StatelessWidget {
                   secondary: true,
                 ),
                 const SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _LinkButton(
+                      label: 'Privacy Policy',
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const WebViewScreen(
+                            url: 'https://zeusriising.com/privacy-policy.html',
+                            title: 'Privacy Policy',
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 24),
+                    _LinkButton(
+                      label: 'Support',
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const WebViewScreen(
+                            url: 'https://zeusriising.com/support.html',
+                            title: 'Support',
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
               ],
             ),
           ),
@@ -192,6 +222,30 @@ const _kHowToItems = [
   ('🪨', 'Boulders and dark (forbidden) tiles block or invalidate the shot.'),
   ('💡', 'Use hints to reveal one correct shield position.'),
 ];
+
+class _LinkButton extends StatelessWidget {
+  const _LinkButton({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: ZPalette.textSecondary,
+          fontSize: 12,
+          decoration: TextDecoration.underline,
+          decorationColor: ZPalette.textSecondary,
+          letterSpacing: 0.4,
+        ),
+      ),
+    );
+  }
+}
 
 class _GoldButton extends StatelessWidget {
   const _GoldButton({
